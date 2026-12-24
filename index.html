@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dossiê QA · Portfólio — José Rian</title>
+  <meta name="description" content="Portfólio de QA e gestão ágil de José Rian (jsrian), com estética de dossiê de investigação: projetos, próximos passos, ferramentas e contato.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegação principal">
+      <a href="#casos">Projetos</a>
+      <a href="#mapa">Próximos passos</a>
+      <a href="#inventario">Ferramentas</a>
+      <a href="#suspeitos">Suspeitos</a>
+      <a href="#sinal">Contato</a>
+    </nav>
+
+    <div class="ficha">
+      <span class="stamp">Caso aberto</span>
+      <h1>José Rian investiga o que ninguém viu</h1>
+      <p>Estudante de Ciência da Computação na UFPB, com foco em QA, testes automatizados, Scrum e gestão ágil.</p>
+      <a class="btn" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="casos">
+      <h2 id="casos">Casos investigados</h2>
+      <div class="act" role="toolbar" aria-label="Controles dos casos e lanterna">
+        <button type="button" id="btn-abrir-todos">📂 Abrir todos os casos</button>
+        <button type="button" id="btn-arquivar-todos">🗄️ Arquivar casos</button>
+        <button type="button" id="btn-lanterna" aria-pressed="false">🔦 Ligar lanterna</button>
+      </div>
+
+      <div class="casos-grid">
+        <details open>
+          <summary>SauceDemo: a loja sob suspeita</summary>
+          <p><strong>Missão:</strong> testar de ponta a ponta o login e a compra em uma loja de demonstração.</p>
+          <p><strong>Método:</strong> Playwright, TypeScript, Page Object Model e GitHub Actions, com plano de testes.</p>
+          <p class="ok"><strong>Cobertura:</strong> 5 cenários, positivos e negativos, do login à confirmação do pedido.</p>
+          <p><a href="https://github.com/jsrian/saucedemo-playwright-e2e" target="_blank" rel="noopener noreferrer">Abrir o caso</a></p>
+        </details>
+
+        <details>
+          <summary>GestFlux: corrida até o hospital certo</summary>
+          <p><strong>Mistério:</strong> para onde ir quando os hospitais estão lotados?</p>
+          <p><strong>Método:</strong> React, TypeScript, mapas com OpenStreetMap e Clean Architecture.</p>
+          <p class="ok"><strong>Situação:</strong> MVP com hospitais no mapa e distância. A lotação ainda é simulada.</p>
+          <p>
+            <a href="https://github.com/jsrian/Gestflux" target="_blank" rel="noopener noreferrer">Abrir o caso</a>
+            ·
+            <a href="https://gestflux.vercel.app" target="_blank" rel="noopener noreferrer">Ver o app</a>
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <div class="duas-colunas">
+      <section aria-labelledby="mapa">
+        <h2 id="mapa">Próximas expedições</h2>
+        <ol class="expedicoes">
+          <li><strong>API.</strong> Testes de APIs REST e schemas (planejado).</li>
+          <li><strong>GestFlux E2E.</strong> Testes de regressão e smoke (planejado).</li>
+          <li><strong>Unidade e integração.</strong> JUnit 5 e Pytest (planejado).</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="inventario">
+        <h2 id="inventario">Inventário</h2>
+        <div class="bag" aria-label="Bolsa de ferramentas de QA">
+          <div class="bag-flap">
+            <div class="bag-title">
+              <span class="bag-badge">🎒 Bolsa de Campo</span>
+              <span class="bag-count" id="bag-count">11 / 12 espaços</span>
+            </div>
+            <div class="bag-clasp" aria-hidden="true"></div>
+          </div>
+
+          <div class="bag-tabs" role="tablist" aria-label="Compartimentos da bolsa">
+            <button type="button" role="tab" aria-selected="true" data-filter="todos">Todos</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="testes">Testes &amp; CI</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="linguagens">Linguagens</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="gestao">Gestão</button>
+          </div>
+
+          <ul class="inv" id="lista-inventario">
+            <li data-tool="Playwright" data-cat="testes" data-cat-label="Testes &amp; CI" data-desc="Automação de testes E2E cross-browser com traces, fixtures e POM.">Playwright</li>
+            <li data-tool="Cypress" data-cat="testes" data-cat-label="Testes &amp; CI" data-desc="Testes E2E e de componentes diretamente no navegador com time-travel.">Cypress</li>
+            <li data-tool="TypeScript" data-cat="linguagens" data-cat-label="Linguagem" data-desc="Tipagem estática para suítes de testes e aplicações web escaláveis.">TypeScript</li>
+            <li data-tool="Java" data-cat="linguagens" data-cat-label="Linguagem" data-desc="Base sólida para testes unitários, de integração (JUnit 5) e backend.">Java</li>
+            <li data-tool="Python" data-cat="linguagens" data-cat-label="Linguagem" data-desc="Scripts de automação, validação de dados e testes com Pytest.">Python</li>
+            <li data-tool="GitHub Actions" data-cat="testes" data-cat-label="CI/CD" data-desc="Execução contínua de pipelines, regressão e relatórios a cada push.">GitHub Actions</li>
+            <li data-tool="Jira" data-cat="gestao" data-cat-label="Gestão Ágil" data-desc="Rastreamento de bugs, épicos, histórias de usuário e sprints.">Jira</li>
+            <li data-tool="Trello" data-cat="gestao" data-cat-label="Gestão Ágil" data-desc="Quadros visuais rápidos para organização de tarefas e fluxos.">Trello</li>
+            <li data-tool="Notion" data-cat="gestao" data-cat-label="Documentação" data-desc="Planos de teste, bases de conhecimento e documentação de produto.">Notion</li>
+            <li data-tool="Scrum" data-cat="gestao" data-cat-label="Framework Ágil" data-desc="Cerimônias, planejamento de sprints e foco em entrega de valor.">Scrum</li>
+            <li data-tool="Kanban" data-cat="gestao" data-cat-label="Método Ágil" data-desc="Gestão visual do fluxo contínuo, limites de WIP e detecção de gargalos.">Kanban</li>
+          </ul>
+
+          <div class="bag-inspector" id="uso" aria-live="polite">
+            <div class="bag-inspector-icon" id="uso-icon" aria-hidden="true">🎒</div>
+            <div class="bag-inspector-body">
+              <div class="bag-inspector-head">
+                <strong id="uso-nome">Bolsa pronta para inspeção</strong>
+                <span class="bag-inspector-cat" id="uso-cat">11 ferramentas</span>
+              </div>
+              <p id="uso-desc">Selecione qualquer compartimento ou item da bolsa para inspecionar os detalhes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="suspeitos">
+      <h2 id="suspeitos">Mural de suspeitos</h2>
+      <div class="act" id="lista-suspeitos" role="group" aria-label="Suspeitos para interrogar">
+        <button type="button" aria-pressed="false" data-laudo="Aparece e some. Método: repetir o teste e guardar traces e logs.">👻 Bug intermitente</button>
+        <button type="button" aria-pressed="false" data-laudo="Um erro que volta dos mortos. Método: suíte automatizada a cada push.">🧟 Regressão</button>
+        <button type="button" aria-pressed="false" data-laudo="Esconde-se nos limites. Método: testar campos vazios, inválidos e extremos.">🕳️ Caso de borda</button>
+        <button type="button" aria-pressed="false" data-laudo="Cada um entende de um jeito. Método: critérios de aceite antes do código.">🎭 Requisito ambíguo</button>
+      </div>
+      <p id="laudo" aria-live="polite">Escolha um suspeito para interrogar.</p>
+    </section>
+
+    <section aria-labelledby="sinal">
+      <h2 id="sinal">Enviar um sinal</h2>
+      <p>Tem um mistério no seu produto? Me encontre no <a href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="act">
+      <a href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">🐙 Ver GitHub</a>
+      <button type="button" id="btn-topo">⬆️ Voltar ao topo</button>
+    </div>
+    <p>José Rian · jsrian</p>
+  </footer>
+
+  <div id="luz" hidden aria-hidden="true"></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependências e artefatos locais (caso venham a ser usados em testes)
+node_modules/
+playwright-report/
+test-results/
+.env
+
+# Documentação e arquivos Markdown (manter apenas o essencial para o site no Git)
+*.md
+
