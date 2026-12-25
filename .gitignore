@@ -14,3 +14,5 @@ test-results/
 # Documentação e arquivos Markdown (manter apenas o essencial para o site no Git)
 *.md
 
+# O README da raiz entra: é a apresentação do repositório no GitHub
+!/README.md

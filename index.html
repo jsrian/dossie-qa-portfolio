@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dossiê QA · Portfólio — José Rian</title>
+  <title>Dossiê QA, o portfólio de José Rian</title>
   <meta name="description" content="Portfólio de QA e gestão ágil de José Rian (jsrian), com estética de dossiê de investigação: projetos, próximos passos, ferramentas e contato.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,76 +11,113 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header>
-    <nav aria-label="Navegação principal">
-      <a href="#casos">Projetos</a>
-      <a href="#mapa">Próximos passos</a>
-      <a href="#inventario">Ferramentas</a>
-      <a href="#suspeitos">Suspeitos</a>
-      <a href="#sinal">Contato</a>
-    </nav>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="ficha">
-      <span class="stamp">Caso aberto</span>
-      <h1>José Rian investiga o que ninguém viu</h1>
-      <p>Estudante de Ciência da Computação na UFPB, com foco em QA, testes automatizados, Scrum e gestão ágil.</p>
-      <a class="btn" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+  <header class="topo">
+    <div class="container topbar">
+      <a class="brand" href="#">Jsrian</a>
+      <nav class="abas" aria-label="Navegação principal">
+        <a href="#casos">Projetos</a>
+        <a href="#inventario">Ferramentas</a>
+        <a href="#mapa">Próximos passos</a>
+        <a href="#suspeitos">Suspeitos</a>
+        <a href="#sinal">Contato</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section aria-labelledby="casos">
-      <h2 id="casos">Casos investigados</h2>
-      <div class="act" role="toolbar" aria-label="Controles dos casos e lanterna">
-        <button type="button" id="btn-abrir-todos">📂 Abrir todos os casos</button>
-        <button type="button" id="btn-arquivar-todos">🗄️ Arquivar casos</button>
-        <button type="button" id="btn-lanterna" aria-pressed="false">🔦 Ligar lanterna</button>
-      </div>
-
-      <div class="casos-grid">
-        <details open>
-          <summary>SauceDemo: a loja sob suspeita</summary>
-          <p><strong>Missão:</strong> testar de ponta a ponta o login e a compra em uma loja de demonstração.</p>
-          <p><strong>Método:</strong> Playwright, TypeScript, Page Object Model e GitHub Actions, com plano de testes.</p>
-          <p class="ok"><strong>Cobertura:</strong> 5 cenários, positivos e negativos, do login à confirmação do pedido.</p>
-          <p><a href="https://github.com/jsrian/saucedemo-playwright-e2e" target="_blank" rel="noopener noreferrer">Abrir o caso</a></p>
-        </details>
-
-        <details>
-          <summary>GestFlux: corrida até o hospital certo</summary>
-          <p><strong>Mistério:</strong> para onde ir quando os hospitais estão lotados?</p>
-          <p><strong>Método:</strong> React, TypeScript, mapas com OpenStreetMap e Clean Architecture.</p>
-          <p class="ok"><strong>Situação:</strong> MVP com hospitais no mapa e distância. A lotação ainda é simulada.</p>
-          <p>
-            <a href="https://github.com/jsrian/Gestflux" target="_blank" rel="noopener noreferrer">Abrir o caso</a>
-            ·
-            <a href="https://gestflux.vercel.app" target="_blank" rel="noopener noreferrer">Ver o app</a>
-          </p>
-        </details>
+  <main id="conteudo">
+    <section class="ficha papel" aria-labelledby="titulo">
+      <div class="container">
+        <div class="ficha-grid">
+          <h1 id="titulo">José Rian <br>investiga o que <br>ninguém viu</h1>
+          <span class="stamp">Caso aberto</span>
+          <p class="lead">Estudante de Ciência da Computação na UFPB, com foco em QA, testes automatizados, Scrum e gestão ágil.</p>
+          <div class="act">
+            <a class="btn" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+            <button type="button" class="btn btn--quiet" id="btn-lanterna" aria-pressed="false">Ligar lanterna</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="duas-colunas">
-      <section aria-labelledby="mapa">
-        <h2 id="mapa">Próximas expedições</h2>
-        <ol class="expedicoes">
-          <li><strong>API.</strong> Testes de APIs REST e schemas (planejado).</li>
-          <li><strong>GestFlux E2E.</strong> Testes de regressão e smoke (planejado).</li>
-          <li><strong>Unidade e integração.</strong> JUnit 5 e Pytest (planejado).</li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="inventario">
-        <h2 id="inventario">Inventário</h2>
-        <div class="bag" aria-label="Bolsa de ferramentas de QA">
-          <div class="bag-flap">
-            <div class="bag-title">
-              <span class="bag-badge">🎒 Bolsa de Campo</span>
-              <span class="bag-count" id="bag-count">11 / 12 espaços</span>
-            </div>
-            <div class="bag-clasp" aria-hidden="true"></div>
+    <section class="casos" aria-labelledby="casos">
+      <div class="container">
+        <div class="casos-cabeca">
+          <h2 id="casos">Projetos Analisados</h2>
+          <div class="act" role="group" aria-label="Controles dos casos">
+            <button type="button" class="btn btn--quiet" id="btn-abrir-todos">Abrir todos</button>
+            <button type="button" class="btn btn--quiet" id="btn-arquivar-todos">Arquivar todos</button>
           </div>
+        </div>
 
+        <div class="casos-grid">
+          <details class="caso papel" open>
+            <summary>
+              <h3>SauceDemo: <br>a loja sob suspeita</h3>
+              <img src="assets/icons/playwright.svg" alt="" class="caso-title-icon" width="48" height="48" aria-hidden="true">
+            </summary>
+            <dl class="caso-fatos">
+              <div>
+                <dt>Missão</dt>
+                <dd>Testar de ponta a ponta o login e a compra em uma loja de demonstração.</dd>
+              </div>
+              <div>
+                <dt>Método</dt>
+                <dd>Playwright, TypeScript, Page Object Model e GitHub Actions, com plano de testes.</dd>
+              </div>
+              <div class="caso-prova caso-veredito">
+                <dt>Cobertura</dt>
+                <dd><span class="caso-numero">5</span> cenários, positivos e negativos, do login à confirmação do pedido.</dd>
+              </div>
+            </dl>
+            <p class="caso-links">
+              <a class="btn btn--quiet" href="https://github.com/jsrian/saucedemo-playwright-e2e" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/github.svg" alt="" class="caso-icon" width="20" height="20" aria-hidden="true">
+                Abrir o caso
+              </a>
+            </p>
+          </details>
+
+          <details class="caso papel" open>
+            <summary>
+              <h3>GestFlux: <br>corrida até o hospital certo</h3>
+              <img src="assets/icons/react.svg" alt="" class="caso-title-icon" width="48" height="48" aria-hidden="true">
+            </summary>
+            <dl class="caso-fatos">
+              <div class="caso-pergunta">
+                <dt>Mistério</dt>
+                <dd>Para onde ir quando os hospitais estão lotados?</dd>
+              </div>
+              <div>
+                <dt>Método</dt>
+                <dd>React, TypeScript, mapas com OpenStreetMap e Clean Architecture.</dd>
+              </div>
+              <div class="caso-veredito">
+                <dt>Situação</dt>
+                <dd>MVP com hospitais no mapa e distância. A lotação ainda é simulada.</dd>
+              </div>
+            </dl>
+            <p class="caso-links">
+              <a class="btn btn--quiet" href="https://github.com/jsrian/Gestflux" target="_blank" rel="noopener noreferrer">
+                <img src="assets/icons/github.svg" alt="" class="caso-icon" width="20" height="20" aria-hidden="true">
+                Abrir o caso
+              </a>
+              <a class="btn btn--quiet" href="https://gestflux.vercel.app" target="_blank" rel="noopener noreferrer">Ver o app</a>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolsa" aria-labelledby="inventario">
+      <div class="container bolsa-grid">
+        <div class="bolsa-cabeca">
+          <h2 id="inventario">Bolsa de Campo</h2>
+          <p class="bag-count" id="bag-count">11 / 12 espaços</p>
+        </div>
+
+        <div class="bag" role="group" aria-label="Bolsa de ferramentas de QA">
           <div class="bag-tabs" role="tablist" aria-label="Compartimentos da bolsa">
             <button type="button" role="tab" aria-selected="true" data-filter="todos">Todos</button>
             <button type="button" role="tab" aria-selected="false" data-filter="testes">Testes &amp; CI</button>
@@ -101,44 +138,73 @@
             <li data-tool="Scrum" data-cat="gestao" data-cat-label="Framework Ágil" data-desc="Cerimônias, planejamento de sprints e foco em entrega de valor.">Scrum</li>
             <li data-tool="Kanban" data-cat="gestao" data-cat-label="Método Ágil" data-desc="Gestão visual do fluxo contínuo, limites de WIP e detecção de gargalos.">Kanban</li>
           </ul>
-
-          <div class="bag-inspector" id="uso" aria-live="polite">
-            <div class="bag-inspector-icon" id="uso-icon" aria-hidden="true">🎒</div>
-            <div class="bag-inspector-body">
-              <div class="bag-inspector-head">
-                <strong id="uso-nome">Bolsa pronta para inspeção</strong>
-                <span class="bag-inspector-cat" id="uso-cat">11 ferramentas</span>
-              </div>
-              <p id="uso-desc">Selecione qualquer compartimento ou item da bolsa para inspecionar os detalhes.</p>
-            </div>
-          </div>
         </div>
-      </section>
-    </div>
 
-    <section aria-labelledby="suspeitos">
-      <h2 id="suspeitos">Mural de suspeitos</h2>
-      <div class="act" id="lista-suspeitos" role="group" aria-label="Suspeitos para interrogar">
-        <button type="button" aria-pressed="false" data-laudo="Aparece e some. Método: repetir o teste e guardar traces e logs.">👻 Bug intermitente</button>
-        <button type="button" aria-pressed="false" data-laudo="Um erro que volta dos mortos. Método: suíte automatizada a cada push.">🧟 Regressão</button>
-        <button type="button" aria-pressed="false" data-laudo="Esconde-se nos limites. Método: testar campos vazios, inválidos e extremos.">🕳️ Caso de borda</button>
-        <button type="button" aria-pressed="false" data-laudo="Cada um entende de um jeito. Método: critérios de aceite antes do código.">🎭 Requisito ambíguo</button>
+        <div class="bag-inspector" id="uso" aria-live="polite">
+          <div class="bag-inspector-icon" id="uso-icon" aria-hidden="true"></div>
+          <strong id="uso-nome">Bolsa pronta para inspeção</strong>
+          <span class="bag-inspector-cat" id="uso-cat">11 ferramentas</span>
+          <p id="uso-desc">Selecione qualquer compartimento ou item da bolsa para inspecionar os detalhes.</p>
+        </div>
       </div>
-      <p id="laudo" aria-live="polite">Escolha um suspeito para interrogar.</p>
     </section>
 
-    <section aria-labelledby="sinal">
-      <h2 id="sinal">Enviar um sinal</h2>
-      <p>Tem um mistério no seu produto? Me encontre no <a href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+    <section class="rota" aria-labelledby="mapa">
+      <div class="container rota-grid">
+        <h2 id="mapa">Próximas expedições</h2>
+        <ol class="expedicoes">
+          <li>
+            <h3>API</h3>
+            <p>Testes de APIs REST e schemas (planejado).</p>
+          </li>
+          <li>
+            <h3>GestFlux E2E</h3>
+            <p>Testes de regressão e smoke (planejado).</p>
+          </li>
+          <li>
+            <h3>Unidade e integração</h3>
+            <p>JUnit 5 e Pytest (planejado).</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mural" aria-labelledby="suspeitos">
+      <div class="container mural-grid">
+        <h2 id="suspeitos">Mural de suspeitos</h2>
+        <div class="suspeitos" id="lista-suspeitos" role="group" aria-label="Suspeitos para interrogar">
+          <button type="button" aria-pressed="false" data-laudo="Aparece e some. Método: repetir o teste e guardar traces e logs.">Bug intermitente</button>
+          <button type="button" aria-pressed="false" data-laudo="Um erro que volta dos mortos. Método: suíte automatizada a cada push.">Regressão</button>
+          <button type="button" aria-pressed="false" data-laudo="Esconde-se nos limites. Método: testar campos vazios, inválidos e extremos.">Caso de borda</button>
+          <button type="button" aria-pressed="false" data-laudo="Cada um entende de um jeito. Método: critérios de aceite antes do código.">Requisito ambíguo</button>
+        </div>
+        <p class="laudo papel" id="laudo" aria-live="polite">Escolha um suspeito para interrogar.</p>
+      </div>
+    </section>
+
+    <section class="sinal papel" aria-labelledby="sinal">
+      <div class="container">
+        <div class="sinal-grid">
+          <h2 id="sinal">Enviar um sinal</h2>
+          <p class="lead">Tem um mistério no seu produto? Me escreva:</p>
+          <a class="sinal-email" href="mailto:j.rianlsantos@gmail.com">j.rianlsantos@gmail.com</a>
+          <div class="act">
+            <a class="btn btn--quiet" href="https://www.linkedin.com/in/jsrian" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn--quiet" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="act">
-      <a href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">🐙 Ver GitHub</a>
-      <button type="button" id="btn-topo">⬆️ Voltar ao topo</button>
+    <div class="container rodape">
+      <p>José Rian · jsrian</p>
+      <div class="act">
+        <a class="btn btn--quiet" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+        <button type="button" class="btn btn--quiet" id="btn-topo">Voltar ao topo</button>
+      </div>
     </div>
-    <p>José Rian · jsrian</p>
   </footer>
 
   <div id="luz" hidden aria-hidden="true"></div>
