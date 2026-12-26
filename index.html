@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dossiê QA, o portfólio de José Rian</title>
   <meta name="description" content="Portfólio de QA e gestão ágil de José Rian (jsrian), com estética de dossiê de investigação: projetos, próximos passos, ferramentas e contato.">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -15,7 +16,10 @@
 
   <header class="topo">
     <div class="container topbar">
-      <a class="brand" href="#">Jsrian</a>
+      <a class="brand" href="#">
+        <img src="assets/mascote/icone-header.png" alt="" width="488" height="468">
+        JSrian
+      </a>
       <nav class="abas" aria-label="Navegação principal">
         <a href="#casos">Projetos</a>
         <a href="#inventario">Ferramentas</a>
@@ -35,7 +39,13 @@
           <p class="lead">Estudante de Ciência da Computação na UFPB, com foco em QA, testes automatizados, Scrum e gestão ágil.</p>
           <div class="act">
             <a class="btn" href="https://github.com/jsrian" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
-            <button type="button" class="btn btn--quiet" id="btn-lanterna" aria-pressed="false">Ligar lanterna</button>
+            <button type="button" class="btn btn--quiet" id="btn-lanterna" aria-pressed="false">
+              <svg class="lanterna-icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#icone-lanterna"></use></svg>
+              <span class="lanterna-texto">Ligar lanterna</span>
+            </button>
+          </div>
+          <div class="mascote mascote--ficha">
+            <img id="mascote-ficha" src="assets/mascote/investigando.webp" alt="Mascote do portfólio: um lobo de óculos e moletom, com uma lupa na mão" width="760" height="824" data-video="assets/mascote/investigando.webm">
           </div>
         </div>
       </div>
@@ -178,6 +188,9 @@
           <button type="button" aria-pressed="false" data-laudo="Esconde-se nos limites. Método: testar campos vazios, inválidos e extremos.">Caso de borda</button>
           <button type="button" aria-pressed="false" data-laudo="Cada um entende de um jeito. Método: critérios de aceite antes do código.">Requisito ambíguo</button>
         </div>
+        <div class="mascote mascote--mural">
+          <img id="mascote-mural" src="assets/mascote/pensando.webp" alt="" width="600" height="805" loading="lazy" data-video="assets/mascote/pensando.webm">
+        </div>
         <p class="laudo papel" id="laudo" aria-live="polite">Escolha um suspeito para interrogar.</p>
       </div>
     </section>
@@ -206,6 +219,21 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" class="btn" id="btn-lanterna-flutuante" aria-pressed="false" hidden>
+    <svg class="lanterna-icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="#icone-lanterna"></use></svg>
+    <span class="lanterna-texto">Ligar lanterna</span>
+  </button>
+
+  <svg width="0" height="0" hidden aria-hidden="true">
+    <symbol id="icone-lanterna" viewBox="0 0 24 24">
+      <g transform="rotate(45 12 12)" fill="currentColor">
+        <path d="M6.5 5.5h11v3l-2.5 3.5H9L6.5 8.5z"></path>
+        <path fill-rule="evenodd" d="M9 13h6v9.5H9zM11 15v3h2v-3z"></path>
+        <path class="lanterna-raios" d="M11.2-1h1.6v4.5h-1.6zM6.2.2l1.5-.6 1.5 3.8-1.5.6zM17.8.2l-1.5-.6-1.5 3.8 1.5.6z"></path>
+      </g>
+    </symbol>
+  </svg>
 
   <div id="luz" hidden aria-hidden="true"></div>
   <script src="js/main.js" defer></script>

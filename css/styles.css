@@ -1,9 +1,10 @@
-/* Hallmark · shape: Case File · genre: editorial · theme: brand · redesign: full
- * paper: #d9cfb4 · accent: #a63a32 · display: Special Elite · body: Source Serif 4 · hero: Poster · nav: folder tabs · footer: mast · signature: a lanterna que varre a ficha aberta
+/* Hallmark · shape: Case File · genre: editorial · theme: brand · redesign: restyle
+ * paper: #d9cfb4 · accent: #a63a32 · display: Special Elite · body: Source Serif 4 · hero: Poster · nav: folder tabs · footer: mast · signature: o lobo detetive no vão do título; a lanterna o encontra com a lupa no olho
  * axes: mid/typewriter/red · posture: Full palette (papel, mesa, couro, carimbo e sinal) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, sem capturas dos projetos; o título ocupa a folha inteira e o carimbo entra no vão da primeira linha */
-/* Hallmark · hero-review: in-thread · 3 findings · 3 resolved · finish-review: in-thread · 6 findings · 4 resolved 1 partial 1 unresolved (ícone do Scrum ilegível) · gap: none */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, eram muitas facetas; saíram as do couro e a reação do lobo ao mouse, e o papel fica liso atrás do texto */
+/* Hallmark · finish-review: in-thread · 6 findings · 5 resolved 1 unresolved (ícone do Scrum ilegível) · gap: none */
 /* Hallmark · waive 39b · os botões de ação têm 48px; só passam disso as linhas da bolsa (88px) e do mural (72 e 96px) · são itens de lista clicáveis, com ícone ou nome grande, e não botões de ação */
+/* Hallmark · waive 59 · os 56px até o mural são a faixa transparente do vídeo, onde só aparece a interrogação · o título do mural fica a 216px da seção de cima */
 /* Hallmark · dismissed 25 · o texto do inspetor da bolsa é uma legenda de uma frase, com 34 caracteres por linha */
 /* Hallmark · reworded "Inventário" to "Bolsa de Campo" · 54 o nome que já aparecia na bolsa virou o título da seção */
 
@@ -14,6 +15,8 @@
   --leather: #342b23;
   --paper: #d9cfb4;
   --paper-worn: #c6b994;
+  --paper-light: #e9e1cb;
+  --paper-shadow: #ab9e7a;
 
   /* Tintas */
   --ink: #e6dfcc;
@@ -23,16 +26,20 @@
 
   /* Sinais */
   --red: #a63a32;
+  --red-light: #c65a4f;
   --red-deep: #8a2a23;
   --on-red: #f4ecd8;
   --gold: #f0b84a;
+  --gold-light: #fbd98c;
+  --gold-deep: #b67f22;
 
   /* Linhas e sombra da lanterna */
   --rule-desk: #3b433e;
   --rule-paper: #a99d7c;
   --rule-leather: #6b5640;
   --stitch: #8a7357;
-  --shade: rgb(5 8 7 / 0.9);
+  --shade: rgb(5 8 7 / 0.8);
+  --shade-soft: rgb(5 8 7 / 0.5);
 
   /* Tipografia */
   --font-display: "Special Elite", "Courier New", Courier, monospace;
@@ -66,9 +73,12 @@
   --gap-columns: 32px;
   --pad-button: 24px;
   --pad-sheet: 40px;
+  --pad-hero: 64px;
   --section-gap-s: 120px;
   --section-gap: 144px;
   --topbar: 72px;
+  --bevel: 10px;
+  --fold: 48px;
 
   /* Movimento */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -264,6 +274,18 @@ button {
   transform: none;
 }
 
+/* Cantos chanfrados, como as facetas do mascote; sem suporte, os botões seguem retos e as abas, redondas */
+@supports (corner-shape: bevel) {
+  .btn {
+    border-radius: var(--bevel);
+    corner-shape: bevel;
+  }
+
+  .abas a {
+    corner-shape: bevel;
+  }
+}
+
 .btn--quiet {
   border-color: var(--text);
   background: transparent;
@@ -279,9 +301,10 @@ button {
   color: var(--paper);
 }
 
-/* A largura já conta com "Desligar lanterna", para o botão não pular ao ligar */
+/* A largura já conta com "Desligar lanterna", para o botão não pular ao ligar; sem espaço, ele estreita antes de encostar no lobo */
 #btn-lanterna {
-  min-width: calc(9.5em + 2 * var(--pad-button) + 4px);
+  flex: 0 1 calc(9.5em + 24px + var(--space-xs) + 2 * var(--pad-button) + 4px);
+  min-width: 0;
 }
 
 .btn--quiet[aria-pressed="true"],
@@ -291,6 +314,49 @@ button {
   border-color: var(--gold);
   background: var(--gold);
   color: var(--dark);
+}
+
+.lanterna-icone {
+  flex: none;
+}
+
+/* Quando o botão da ficha sai por cima da tela, este assume o lugar dele no canto */
+#btn-lanterna-flutuante {
+  --focus: var(--gold);
+  position: fixed;
+  right: calc(var(--space-lg) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-light-button);
+  min-height: 56px;
+  border-color: var(--gold);
+  background: var(--bg);
+  color: var(--gold);
+  animation: lanterna-sobe var(--dur-short) var(--ease-out);
+}
+
+#btn-lanterna-flutuante:hover {
+  background: var(--leather);
+}
+
+#btn-lanterna-flutuante[aria-pressed="true"] {
+  --focus: var(--dark);
+  background: var(--gold);
+  color: var(--dark);
+}
+
+#btn-lanterna-flutuante[aria-pressed="true"]:hover {
+  background: var(--gold-light);
+}
+
+#btn-lanterna-flutuante:focus-visible {
+  outline-offset: -7px;
+}
+
+@keyframes lanterna-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 /* Carimbos */
@@ -320,11 +386,20 @@ button {
   min-height: var(--topbar);
 }
 
+/* O nome fica na altura dos óculos do lobo */
 .brand {
+  display: flex;
+  align-items: end;
   align-self: center;
+  gap: var(--space-sm);
   color: var(--gold);
   font: 400 var(--text-title)/1 var(--font-display);
   text-decoration: none;
+}
+
+.brand img {
+  width: auto;
+  height: 56px;
 }
 
 .abas {
@@ -359,20 +434,29 @@ button {
   outline-offset: -6px;
 }
 
+/* Papel vincado em facetas, com a luz de cima como no mascote */
+.ficha,
+.sinal {
+  background: var(--paper) url("../assets/mascote/facetas.svg") right bottom / cover no-repeat;
+}
+
 /* Ficha principal */
 .ficha .container {
   display: grid;
   min-height: calc(100svh - var(--topbar) - var(--space-xl));
-  padding-block: var(--space-2xl);
+  padding-block: var(--pad-hero);
 }
 
 .ficha-grid {
+  /* O lobo cabe embaixo da segunda linha do título ou, em tela baixa, ao lado dela */
+  --mascot: min(76svh - 140px, 29.5cqi, max(114cqi - 156svh - 8px, 40svh));
+  position: relative;
   container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) auto;
+  grid-template-columns: 34% minmax(0, 1fr);
   align-content: center;
   align-items: end;
-  gap: var(--space-xl) var(--gap-columns);
+  gap: var(--space-xl);
 }
 
 .ficha h1 {
@@ -392,6 +476,43 @@ button {
   margin: 0.2em 0.3em 0 0;
   color: var(--red);
   font-size: clamp(0.8125rem, 0.377 * var(--text-display), 3rem);
+}
+
+/* Mascote: a imagem parada é a base; o vídeo entra por cima só enquanto pode tocar */
+.mascote {
+  position: relative;
+}
+
+.mascote img,
+.mascote video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mascote video {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mascote .em-cena {
+  opacity: 0;
+}
+
+/* Na ficha, o lobo pisa na borda de baixo do papel e sobe pelo vão da última linha do título */
+.mascote--ficha {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--pad-hero));
+  width: var(--mascot);
+  transform: translate(10.5%, 0.4%);
+}
+
+/* Os botões nunca entram embaixo do lobo */
+.ficha .act {
+  flex-wrap: nowrap;
+  margin-right: calc(0.9 * var(--mascot) + var(--space-md));
 }
 
 /* Casos investigados */
@@ -420,7 +541,16 @@ button {
 }
 
 .caso:not([open]) {
-  background: var(--paper-worn);
+  --sheet: var(--paper-worn);
+}
+
+/* Canto dobrado em duas facetas; fora da dobra aparece a mesa */
+.caso,
+.laudo {
+  background:
+    linear-gradient(135deg, transparent calc(50% - 0.5px), var(--bg) calc(50% + 0.5px)) right bottom / var(--fold) var(--fold) no-repeat,
+    conic-gradient(from 90deg at 0 0, var(--paper-light) 45deg, var(--paper-shadow) 0) right bottom / var(--fold) var(--fold) no-repeat,
+    var(--sheet, var(--paper));
 }
 
 .caso summary {
@@ -724,10 +854,10 @@ button {
   position: absolute;
   top: 0.35em;
   left: 0;
-  width: 16px;
-  height: 16px;
-  border: 3px solid var(--signal);
-  border-radius: 50%;
+  width: 18px;
+  height: 20px;
+  background: conic-gradient(var(--gold) 60deg, var(--gold-deep) 0 180deg, var(--gold) 0 300deg, var(--gold-light) 0);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
 .expedicoes li::after {
@@ -786,12 +916,20 @@ button {
 }
 
 .laudo {
+  position: relative;
   display: grid;
   align-content: center;
   min-height: 14rem;
   padding: var(--pad-sheet);
   font: 400 var(--text-title)/1.35 var(--font-display);
   text-wrap: balance;
+}
+
+/* No mural, o lobo espia por trás do laudo: o papel cobre as pernas */
+.mascote--mural {
+  justify-self: end;
+  width: 150px;
+  margin-bottom: calc(-2 * var(--space-xl));
 }
 
 /* Enviar um sinal */
@@ -833,26 +971,78 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding-block: var(--space-2xl);
+  /* A folga de baixo deixa o fim do rodapé livre da lanterna flutuante */
+  padding-block: var(--space-2xl) var(--space-3xl);
 }
 
 .rodape p {
   font: 400 var(--text-title)/1.2 var(--font-display);
 }
 
-/* Lanterna */
+/* Lanterna: um foco de 12 lados, como a lupa do mascote, com um anel de meia-luz */
 #luz {
+  --r: min(170px, 28vw);
   position: fixed;
   inset: 0;
   z-index: var(--z-light);
-  background: radial-gradient(circle 190px at var(--x, 50%) var(--y, 40%), transparent 55%, var(--shade));
+  background: var(--shade-soft);
   pointer-events: none;
+}
+
+#luz::before {
+  --r: min(215px, 36vw);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+}
+
+#luz,
+#luz::before {
+  --a: calc(0.966 * var(--r));
+  --b: calc(0.707 * var(--r));
+  --c: calc(0.259 * var(--r));
+  --left: var(--x, 50%);
+  --top: var(--y, 40%);
+  clip-path: polygon(
+    evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    calc(var(--left) + var(--c)) calc(var(--top) - var(--a)),
+    calc(var(--left) + var(--b)) calc(var(--top) - var(--b)),
+    calc(var(--left) + var(--a)) calc(var(--top) - var(--c)),
+    calc(var(--left) + var(--a)) calc(var(--top) + var(--c)),
+    calc(var(--left) + var(--b)) calc(var(--top) + var(--b)),
+    calc(var(--left) + var(--c)) calc(var(--top) + var(--a)),
+    calc(var(--left) - var(--c)) calc(var(--top) + var(--a)),
+    calc(var(--left) - var(--b)) calc(var(--top) + var(--b)),
+    calc(var(--left) - var(--a)) calc(var(--top) + var(--c)),
+    calc(var(--left) - var(--a)) calc(var(--top) - var(--c)),
+    calc(var(--left) - var(--b)) calc(var(--top) - var(--b)),
+    calc(var(--left) - var(--c)) calc(var(--top) - var(--a)),
+    calc(var(--left) + var(--c)) calc(var(--top) - var(--a))
+  );
+}
+
+/* Até 80rem: na ficha, a frase fica em cima dos botões e o lobo ao lado dos dois */
+@media (max-width: 79.99rem) {
+  .ficha-grid {
+    --mascot: 29.5cqi;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
 }
 
 /* Até 72rem: abas mais justas e um caso por linha */
 @media (max-width: 72rem) {
   .abas a {
     padding: 0 var(--space-md);
+  }
+}
+
+/* Logo acima de 60rem, as abas apertam mais para caber ao lado da marca */
+@media (min-width: 60.01rem) and (max-width: 63rem) {
+  .abas a {
+    padding: 0 var(--space-sm);
   }
 }
 
@@ -867,12 +1057,16 @@ button {
   .topbar {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-sm);
-    padding-top: var(--space-md);
+    gap: var(--space-xs);
+    padding-top: var(--space-xs);
   }
 
   .brand {
     align-self: flex-start;
+  }
+
+  .brand img {
+    height: 44px;
   }
 
   .abas {
@@ -887,8 +1081,13 @@ button {
   }
 
   .ficha-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
+    --mascot: min(34cqi, 16.5rem);
+  }
+
+  .mascote--mural {
+    width: 200px;
+    margin-top: calc(-2 * var(--space-2xl));
+    pointer-events: none;
   }
 
   /* O ícone fica ao lado e a altura é reservada: escolher uma ferramenta não move a página */
@@ -917,6 +1116,7 @@ button {
     --pad-button: 16px;
     --pad-sheet: 16px;
     --section-gap-s: 72px;
+    --fold: 36px;
     --text-button: 1rem;
   }
 
@@ -926,6 +1126,42 @@ button {
 
   .ficha .stamp {
     color: var(--red-deep);
+  }
+
+  .ficha .act {
+    --pad-button: 12px;
+    gap: var(--space-xs);
+    margin-right: 0;
+  }
+
+  /* No celular, a lanterna flutuante mostra só o ícone; o nome continua para o leitor de tela */
+  #btn-lanterna-flutuante {
+    right: calc(var(--space-md) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    padding: 0;
+  }
+
+  #btn-lanterna-flutuante .lanterna-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .mascote--ficha {
+    position: relative;
+    bottom: auto;
+    justify-self: center;
+    width: min(72cqi, 36svh);
+    margin-bottom: calc(-1 * var(--pad-hero));
+    transform: translateY(0.4%);
+  }
+
+  .mascote--mural {
+    width: 160px;
+    margin-top: calc(-1 * var(--space-lg));
   }
 
   .casos-cabeca {
@@ -974,6 +1210,13 @@ button {
 
   .inv {
     column-gap: var(--space-sm);
+  }
+}
+
+/* Em telas muito estreitas, "Desligar lanterna" não cabe ao lado do "Ver GitHub" */
+@media (max-width: 22.49rem) {
+  .ficha .act {
+    flex-wrap: wrap;
   }
 }
 
@@ -1038,13 +1281,17 @@ button {
     min-height: 17.5rem;
   }
 
+  .mural {
+    padding-top: calc(var(--section-gap-s) + var(--space-3xl));
+  }
+
   .mural-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     row-gap: var(--space-2xl);
   }
 
   .mural h2 {
-    grid-column: 1 / -1;
+    align-self: end;
   }
 
   .suspeitos button {
@@ -1067,11 +1314,11 @@ button {
     content: "";
     order: 1;
     z-index: var(--z-raised);
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 20px;
     margin-right: calc(-1 * var(--space-3xl) - var(--space-xl));
-    border-radius: 50%;
-    background: var(--red);
+    background: conic-gradient(var(--red) 60deg, var(--red-deep) 0 180deg, var(--red) 0 300deg, var(--red-light) 0);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
 
   @keyframes thread-pull {
@@ -1083,16 +1330,29 @@ button {
   .laudo {
     padding-inline: var(--space-2xl) var(--pad-sheet);
   }
+
+  .mascote--mural {
+    grid-area: 1 / 2;
+    align-self: end;
+    width: 268px;
+    margin-block: calc(-1 * var(--space-2xl) - var(--space-3xl)) calc(-2 * var(--space-2xl));
+  }
 }
 
 /* Notebooks de tela baixa: o botão principal continua na primeira tela */
 @media (min-width: 60.01rem) and (max-height: 48rem) {
-  .ficha .container {
-    padding-block: var(--space-xl);
+  :root {
+    --pad-hero: var(--space-xl);
   }
 
   .ficha-grid {
     row-gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 60.01rem) and (max-width: 79.99rem) and (max-height: 48rem) {
+  :root {
+    --text-display: min(12.2cqi, 15svh, 10rem);
   }
 }
 
