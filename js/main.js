@@ -22,9 +22,56 @@
     });
   }
 
+  // --- Mascote ---
+  // A imagem parada é a base: o vídeo só é baixado na hora de tocar, toca uma vez e termina na mesma pose
+  const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // O Safari toca WebM, mas sem a transparência; nele o mascote continua como imagem
+  const semVideoTransparente = navigator.vendor.startsWith('Apple');
+
+  const atuar = (video) => {
+    if (!video || movimentoReduzido.matches) return;
+    video.play().catch(() => {});
+  };
+
+  const criarMascote = (id) => {
+    const imagem = document.getElementById(id);
+    if (!imagem || semVideoTransparente || !('IntersectionObserver' in window)) return null;
+
+    const video = document.createElement('video');
+    video.preload = 'none';
+    video.muted = true;
+    video.playsInline = true;
+    video.src = imagem.dataset.video;
+    video.setAttribute('aria-hidden', 'true');
+    video.addEventListener('playing', () => {
+      imagem.classList.add('em-cena');
+    });
+    imagem.after(video);
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        if (entries[0].isIntersecting) {
+          atuar(video);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    window.addEventListener('load', () => {
+      observer.observe(imagem);
+    });
+
+    return video;
+  };
+
+  const mascoteFicha = criarMascote('mascote-ficha');
+  const mascoteMural = criarMascote('mascote-mural');
+
   // --- Modo Lanterna ---
   const luz = document.getElementById('luz');
   const btnLanterna = document.getElementById('btn-lanterna');
+  const btnFlutuante = document.getElementById('btn-lanterna-flutuante');
+  const botoesLanterna = [btnLanterna, btnFlutuante].filter(Boolean);
 
   const moverLanterna = (event) => {
     if (!luz || luz.hidden) return;
@@ -33,18 +80,46 @@
   };
 
   if (luz && btnLanterna) {
-    btnLanterna.addEventListener('click', () => {
+    const alternarLanterna = () => {
       const ativada = luz.hidden;
       luz.hidden = !ativada;
-      btnLanterna.textContent = ativada ? 'Desligar lanterna' : 'Ligar lanterna';
-      btnLanterna.setAttribute('aria-pressed', String(ativada));
+      botoesLanterna.forEach((botao) => {
+        botao.querySelector('.lanterna-texto').textContent = ativada ? 'Desligar lanterna' : 'Ligar lanterna';
+        botao.setAttribute('aria-pressed', String(ativada));
+      });
+      if (ativada && mascoteFicha) mascoteFicha.currentTime = 0;
+      atuar(mascoteFicha);
+    };
+
+    botoesLanterna.forEach((botao) => {
+      botao.addEventListener('click', alternarLanterna);
     });
+
+    // O botão flutuante aparece quando o da ficha sai por cima da tela
+    if (btnFlutuante && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const { isIntersecting, boundingClientRect } = entries[entries.length - 1];
+        const flutuar = !isIntersecting && boundingClientRect.top < 0;
+        const tinhaFoco = document.activeElement === btnFlutuante;
+        btnFlutuante.hidden = !flutuar;
+        if (!flutuar && tinhaFoco) btnLanterna.focus({ preventScroll: true });
+      });
+      observer.observe(btnLanterna);
+    }
+
+    // Com a lanterna ligada, o lobo fica com a lupa no olho até ela desligar
+    if (mascoteFicha) {
+      mascoteFicha.addEventListener('timeupdate', () => {
+        const { currentTime } = mascoteFicha;
+        if (!luz.hidden && currentTime > 2.4 && currentTime < 3.2) mascoteFicha.pause();
+      });
+    }
 
     window.addEventListener('pointermove', moverLanterna);
     window.addEventListener('pointerdown', moverLanterna);
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !luz.hidden) {
-        btnLanterna.click();
+        alternarLanterna();
       }
     });
   }
@@ -175,6 +250,7 @@
           btn.setAttribute('aria-pressed', String(btn === botao));
         });
         laudo.textContent = botao.dataset.laudo || 'Sem registro no dossiê.';
+        atuar(mascoteMural);
       });
     });
   }
